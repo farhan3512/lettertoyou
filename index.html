@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7f5"><title>Lettertoyou — send a little love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">letter<span>to</span>you<span class="heart"> ♥</span></a><span class="top-note">little words, lasting feelings</span></header>
+<main class="shell">
+<section class="intro"><div class="eyebrow">A LETTER, MADE WITH LOVE</div><h1>Some feelings deserve<br><em>their own little page.</em></h1><p>Write something meaningful, wrap it in a beautiful envelope, and send it with one simple link.</p></section>
+<div class="workspace">
+<section class="editor panel">
+<div class="section-head"><div><span class="step">01</span><h2>Write your letter</h2></div><span class="tiny">YOUR WORDS, YOUR WAY</span></div>
+<form id="letterForm">
+<div class="two"><label>To <input id="recipient" maxlength="80" placeholder="Someone special" required></label><label>From <input id="sender" maxlength="80" placeholder="Your name (optional)"></label></div>
+<label>Your message <textarea id="message" maxlength="20000" rows="8" placeholder="Dear you,&#10;&#10;There are a thousand things I want to tell you..." required></textarea></label>
+<div class="section-head compact"><div><span class="step">02</span><h2>Make it yours</h2></div></div>
+<label class="field-title">Choose a paper style</label>
+<div class="templates">
+<button type="button" class="template selected" data-template="blush"><span class="swatch blush"></span><b>Blush</b><small>Soft & romantic</small></button>
+<button type="button" class="template" data-template="classic"><span class="swatch classic"></span><b>Classic</b><small>Timeless & warm</small></button>
+<button type="button" class="template" data-template="lavender"><span class="swatch lavender"></span><b>Lavender</b><small>Dreamy & gentle</small></button>
+<button type="button" class="template" data-template="night"><span class="swatch night"></span><b>Afterglow</b><small>Deep & intimate</small></button>
+</div>
+<div class="two options"><label>Accent colour <input id="color" type="color" value="#b85c75"></label><label>Letter font <select id="font"><option value="serif">Elegant serif</option><option value="script">Handwritten</option><option value="clean">Clean & simple</option></select></label></div>
+<div class="section-head compact"><div><span class="step">03</span><h2>Add little extras</h2></div></div>
+<div class="upload-grid">
+<label class="upload-card"><span class="upload-icon">♡</span><b>Add photos</b><small>Up to 6 images · 12 MB each</small><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+<label class="upload-card"><span class="upload-icon">♫</span><b>Add background music</b><small>One audio file · 12 MB max</small><input id="music" type="file" accept="audio/mpeg,audio/mp3,audio/ogg,audio/wav,audio/mp4,audio/aac"></label>
+</div>
+<div class="preview-uploads" id="uploadNames"></div>
+<button class="publish" id="publish" type="submit">Seal my letter <span>♥</span></button>
+<p class="privacy-note">Anyone with your link can read your letter. Only share it with people you trust.</p>
+</form>
+</section>
+<aside class="preview-column">
+<div class="preview-label"><span class="live-dot"></span> LIVE PREVIEW <span>UPDATES AS YOU WRITE</span></div>
+<div class="envelope-stage" id="stage">
+<div class="envelope" id="envelope"><div class="env-back"></div><div class="letter-peek"><div class="peek-line"></div><div class="peek-line short"></div></div><div class="env-flap"></div><div class="env-front"></div><div class="env-seal">♥</div></div>
+<div class="preview-caption">A little surprise is on its way.</div>
+</div>
+<div class="preview-card"><div class="preview-paper" id="paper"><div class="paper-top">A LITTLE NOTE FOR YOU</div><h3 id="previewTo">Someone special</h3><div class="paper-rule"></div><p id="previewMessage">Your words will appear here, just as they will in the finished letter.</p><div class="paper-sign" id="previewFrom">With love,</div></div></div>
+<div class="tip"><span>✧</span> Your recipient opens the envelope with a tap.</div>
+</aside>
+</div>
+<footer>Made for the words you want to keep. <span>♥</span></footer>
+</main>
+<div class="modal" id="resultModal" aria-hidden="true"><div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button><div class="success-heart">♥</div><div class="eyebrow">SEALED WITH LOVE</div><h2>Your letter is ready.</h2><p>Copy the link or let someone scan its QR code.</p><div class="share-row"><input id="shareUrl" readonly><button id="copyLink">Copy</button></div><div id="qr"></div><a id="openLetter" class="text-link" target="_blank">Preview your letter ↗</a><p class="small-note">Keep this link safe. Anyone who has it can read the letter.</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="/app.js"></script>
+</body></html>
